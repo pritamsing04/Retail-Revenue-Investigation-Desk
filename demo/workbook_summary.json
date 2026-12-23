@@ -1,0 +1,119 @@
+{
+  "workbook_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "source_controls": [
+    {
+      "source_sheet": "Year 2009-2010",
+      "source_rows": 525461,
+      "accepted_rows": 519321,
+      "excluded_rows": 6140,
+      "unvalued_rows": 0,
+      "accepted_unvalued_rows": 0,
+      "excluded_unvalued_rows": 0,
+      "source_signed_value": "9539484.6339999999492986330000",
+      "accepted_signed_value": "9639951.7939999999527409730000",
+      "excluded_signed_value": "-100467.1600000000034423400000"
+    },
+    {
+      "source_sheet": "Year 2010-2011",
+      "source_rows": 541910,
+      "accepted_rows": 513740,
+      "excluded_rows": 28170,
+      "unvalued_rows": 0,
+      "accepted_unvalued_rows": 0,
+      "excluded_unvalued_rows": 0,
+      "source_signed_value": "9747765.9339999999758322090000",
+      "accepted_signed_value": "9318826.1039999999777164290000",
+      "excluded_signed_value": "428939.8299999999981157800000"
+    },
+    {
+      "source_sheet": null,
+      "source_rows": 1067371,
+      "accepted_rows": 1033061,
+      "excluded_rows": 34310,
+      "unvalued_rows": 0,
+      "accepted_unvalued_rows": 0,
+      "excluded_unvalued_rows": 0,
+      "source_signed_value": "19287250.5679999999251308420000",
+      "accepted_signed_value": "18958777.8979999999304574020000",
+      "excluded_signed_value": "328472.6699999999946734400000"
+    }
+  ],
+  "rollups": [
+    {
+      "grain": "line",
+      "grain_rows": 1033061,
+      "line_count": 1033061,
+      "invoice_count": 48284,
+      "gross_sales": "20424399.027999999923162516",
+      "cancellation_value": "1465621.129999999992705114",
+      "net_value": "18958777.897999999930457402"
+    },
+    {
+      "grain": "invoice",
+      "grain_rows": 48284,
+      "line_count": 1033061,
+      "invoice_count": 48284,
+      "gross_sales": "20424399.027999999923162516",
+      "cancellation_value": "1465621.129999999992705114",
+      "net_value": "18958777.897999999930457402"
+    },
+    {
+      "grain": "week",
+      "grain_rows": 106,
+      "line_count": 1033061,
+      "invoice_count": 48284,
+      "gross_sales": "20424399.027999999923162516",
+      "cancellation_value": "1465621.129999999992705114",
+      "net_value": "18958777.897999999930457402"
+    }
+  ],
+  "reconciliation_checks": {
+    "accepted_source_link": 0,
+    "invoice_grain_and_rollup": 0,
+    "invoice_key_unique": 0,
+    "line_key_unique": 0,
+    "line_sign_arithmetic_and_class": 0,
+    "line_week": 0,
+    "overlap_copy_link": 0,
+    "source_treatment_bijection": 0,
+    "unique_source_location": 0,
+    "unique_treatment_location": 0,
+    "week_key_unique": 0,
+    "week_rollup": 0,
+    "week_spine": 0,
+    "source_counts_and_value": 0,
+    "accepted_totals": 0,
+    "rollup_totals": 0
+  },
+  "observed_decline_example": {
+    "week_start": "2010-01-11",
+    "prior_week_start": "2010-01-04",
+    "comparison_eligible": "false",
+    "comparison_reason": "both_weeks_ineligible",
+    "coverage_reason": "possible_coverage_gap",
+    "prior_coverage_reason": "possible_coverage_gap",
+    "observed_day_count": "6",
+    "prior_observed_day_count": "6",
+    "current_gross_sales": "162076.519999999999636990",
+    "prior_gross_sales": "168520.109999999998473800",
+    "current_cancellation_value": "7008.810000000000054800",
+    "prior_cancellation_value": "2126.519999999999992100",
+    "current_net_value": "155067.709999999999582190",
+    "prior_net_value": "166393.589999999998481700",
+    "observed_delta_gross": "-6443.589999999998836810",
+    "observed_cancellation_effect": "-4882.290000000000062700",
+    "observed_delta_net": "-11325.879999999998899510"
+  },
+  "demo_selection": {
+    "status": "unavailable",
+    "rule": "Among Phase 2 eligible held-out comparisons with delta_net < 0 and an original watchlist invoice, sort by delta_net ascending then week_start ascending. Drill through to rank 1, then invoice_key.",
+    "observed_weeks": 106,
+    "eligible_comparisons": 0,
+    "heldout_eligible_comparisons": 0,
+    "heldout_eligible_declines": 0,
+    "heldout_weeks": 0,
+    "candidate_count": 0,
+    "blocker": "no_phase_2_eligible_comparisons",
+    "selected": null
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "demo_selection": {
+    "status": "selected",
+    "rule": "Among Phase 2 eligible held-out comparisons with delta_net < 0 and an original watchlist invoice, sort by delta_net ascending then week_start ascending. Drill through to rank 1, then invoice_key.",
+    "observed_weeks": 12,
+    "eligible_comparisons": 9,
+    "heldout_eligible_comparisons": 3,
+    "heldout_eligible_declines": 1,
+    "heldout_weeks": 3,
+    "candidate_count": 1,
+    "blocker": null,
+    "selected": {
+      "week_start": "2020-03-02",
+      "prior_week_start": "2020-02-24",
+      "current_gross_sales": "70.000000000000000000",
+      "prior_gross_sales": "140.000000000000000000",
+      "current_cancellation_value": "1.000000000000000000",
+      "prior_cancellation_value": "1.000000000000000000",
+      "current_net_value": "69.000000000000000000",
+      "prior_net_value": "139.000000000000000000",
+      "delta_gross": "-70.000000000000000000",
+      "delta_cancellation": "0E-18",
+      "cancellation_effect": "0E-18",
+      "delta_net": "-70.000000000000000000",
+      "drill_through_invoice_key": "C210008",
+      "drill_through_rank": 1
+    }
+  },
+  "demo_week": {
+    "bridge_gbp": {
+      "week_start": "2020-03-02",
+      "week_end": "2020-03-08",
+      "prior_week_start": "2020-02-24",
+      "prior_week_end": "2020-03-01",
+      "prior_week_present": true,
+      "is_partial_boundary_week": false,
+      "prior_is_partial_boundary_week": false,
+      "possible_coverage_gap": false,
+      "prior_possible_coverage_gap": false,
+      "observed_day_count": 7,
+      "prior_observed_day_count": 7,
+      "coverage_eligible": true,
+      "prior_coverage_eligible": true,
+      "coverage_reason": "eligible",
+      "prior_coverage_reason": "eligible",
+      "comparison_eligible": true,
+      "comparison_reason": "eligible",
+      "current_gross_sales": "70.000000000000000000",
+      "prior_gross_sales": "140.000000000000000000",
+      "current_cancellation_value": "1.000000000000000000",
+      "prior_cancellation_value": "1.000000000000000000",
+      "current_net_value": "69.000000000000000000",
+      "prior_net_value": "139.000000000000000000",
+      "delta_gross": "-70.000000000000000000",
+      "delta_cancellation": "0E-18",
+      "cancellation_effect": "0E-18",
+      "delta_net": "-70.000000000000000000",
+      "net_change_pct": -50.35971223021583
+    },
+    "top_contributions": {
+      "ProductChange": [
+        {
+          "WeekStart": "2020-03-02",
+          "ProductKey": "stock:00101",
+          "StockCode": "00101",
+          "StockCodeUnknown": 0,
+          "ProductLabel": "[00101] Fixture credit",
+          "CurrentNetUnits": "69000000000000000000",
+          "PriorNetUnits": "139000000000000000000",
+          "DeltaNetUnits": "-70000000000000000000",
+          "DecreaseRank": 1,
+          "IncreaseRank": null
+        }
+      ],
+      "CountryChange": [
+        {
+          "WeekStart": "2020-03-02",
+          "CountryKey": "country:UK",
+          "Country": "UK",
+          "CountryUnknown": 0,
+          "CountryLabel": "UK",
+          "CurrentNetUnits": "69000000000000000000",
+          "PriorNetUnits": "139000000000000000000",
+          "DeltaNetUnits": "-70000000000000000000",
+          "DecreaseRank": 1,
+          "IncreaseRank": null
+        }
+      ]
+    },
+    "watchlist_members": [
+      {
+        "InvoiceKey": "C210008",
+        "InvoiceID": "C210008",
+        "WatchlistRank": 1,
+        "Class": "cancellation",
+        "NetUnits": "-1000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.6933226837167694,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200903",
+        "InvoiceID": "200903",
+        "WatchlistRank": 2,
+        "Class": "sale",
+        "NetUnits": "4000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5213220536057922,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200907",
+        "InvoiceID": "200907",
+        "WatchlistRank": 3,
+        "Class": "sale",
+        "NetUnits": "4000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5213220536057922,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200911",
+        "InvoiceID": "200911",
+        "WatchlistRank": 4,
+        "Class": "sale",
+        "NetUnits": "4000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5213220536057922,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200915",
+        "InvoiceID": "200915",
+        "WatchlistRank": 5,
+        "Class": "sale",
+        "NetUnits": "4000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5213220536057922,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200919",
+        "InvoiceID": "200919",
+        "WatchlistRank": 6,
+        "Class": "sale",
+        "NetUnits": "4000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5213220536057922,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200923",
+        "InvoiceID": "200923",
+        "WatchlistRank": 7,
+        "Class": "sale",
+        "NetUnits": "4000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5213220536057922,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200927",
+        "InvoiceID": "200927",
+        "WatchlistRank": 8,
+        "Class": "sale",
+        "NetUnits": "4000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5213220536057922,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200900",
+        "InvoiceID": "200900",
+        "WatchlistRank": 9,
+        "Class": "sale",
+        "NetUnits": "1000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5086348077882658,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200904",
+        "InvoiceID": "200904",
+        "WatchlistRank": 10,
+        "Class": "sale",
+        "NetUnits": "1000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5086348077882658,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200908",
+        "InvoiceID": "200908",
+        "WatchlistRank": 11,
+        "Class": "sale",
+        "NetUnits": "1000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5086348077882658,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200912",
+        "InvoiceID": "200912",
+        "WatchlistRank": 12,
+        "Class": "sale",
+        "NetUnits": "1000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5086348077882658,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200916",
+        "InvoiceID": "200916",
+        "WatchlistRank": 13,
+        "Class": "sale",
+        "NetUnits": "1000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5086348077882658,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200920",
+        "InvoiceID": "200920",
+        "WatchlistRank": 14,
+        "Class": "sale",
+        "NetUnits": "1000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5086348077882658,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200924",
+        "InvoiceID": "200924",
+        "WatchlistRank": 15,
+        "Class": "sale",
+        "NetUnits": "1000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5086348077882658,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200901",
+        "InvoiceID": "200901",
+        "WatchlistRank": 16,
+        "Class": "sale",
+        "NetUnits": "2000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5024769909633391,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200905",
+        "InvoiceID": "200905",
+        "WatchlistRank": 17,
+        "Class": "sale",
+        "NetUnits": "2000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5024769909633391,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200909",
+        "InvoiceID": "200909",
+        "WatchlistRank": 18,
+        "Class": "sale",
+        "NetUnits": "2000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5024769909633391,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200913",
+        "InvoiceID": "200913",
+        "WatchlistRank": 19,
+        "Class": "sale",
+        "NetUnits": "2000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5024769909633391,
+        "RuleDriver": "line_count"
+      },
+      {
+        "InvoiceKey": "200917",
+        "InvoiceID": "200917",
+        "WatchlistRank": 20,
+        "Class": "sale",
+        "NetUnits": "2000000000000000000",
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.5024769909633391,
+        "RuleDriver": "line_count"
+      }
+    ],
+    "drillthrough": {
+      "invoice": {
+        "InvoiceKey": "C210008",
+        "InvoiceID": "C210008",
+        "WeekStart": "2020-03-02",
+        "InvoiceTimestamp": "2020-03-08 12:00:00",
+        "Class": "cancellation",
+        "Country": "UK",
+        "CountryUnknown": 0,
+        "LineCount": 1,
+        "GrossUnits": "0",
+        "CancellationUnits": "1000000000000000000",
+        "NetUnits": "-1000000000000000000",
+        "WatchlistRank": 1,
+        "RulesScore": 1.0,
+        "IsolationForestScore": 0.6933226837167694,
+        "RuleDriver": "line_count"
+      },
+      "lines": [
+        {
+          "LineKey": "[\"Fixture\",\"291\"]",
+          "InvoiceKey": "C210008",
+          "SourceSheet": "Fixture",
+          "SourceRow": 291,
+          "StockCode": "00101",
+          "StockCodeUnknown": 0,
+          "Description": "Fixture credit",
+          "Country": "UK",
+          "CountryUnknown": 0,
+          "Quantity": -1,
+          "UnitPriceUnits": "1000000000000000000",
+          "GrossUnits": "0",
+          "CancellationUnits": "1000000000000000000",
+          "NetUnits": "-1000000000000000000"
+        }
+      ],
+      "line_totals": {
+        "GrossUnits": "0",
+        "CancellationUnits": "1000000000000000000",
+        "NetUnits": "-1000000000000000000"
+      }
+    },
+    "reference_invoice": null
+  },
+  "other_eligible_week": {
+    "bridge_gbp": {
+      "week_start": "2020-01-13",
+      "week_end": "2020-01-19",
+      "prior_week_start": "2020-01-06",
+      "prior_week_end": "2020-01-12",
+      "prior_week_present": true,
+      "is_partial_boundary_week": false,
+      "prior_is_partial_boundary_week": false,
+      "possible_coverage_gap": false,
+      "prior_possible_coverage_gap": false,
+      "observed_day_count": 7,
+      "prior_observed_day_count": 7,
+      "coverage_eligible": true,
+      "prior_coverage_eligible": true,
+      "coverage_reason": "eligible",
+      "prior_coverage_reason": "eligible",
+      "comparison_eligible": true,
+      "comparison_reason": "eligible",
+      "current_gross_sales": "70.000000000000000000",
+      "prior_gross_sales": "70.000000000000000000",
+      "current_cancellation_value": "1.000000000000000000",
+      "prior_cancellation_value": "1.000000000000000000",
+      "current_net_value": "69.000000000000000000",
+      "prior_net_value": "69.000000000000000000",
+      "delta_gross": "0E-18",
+      "delta_cancellation": "0E-18",
+      "cancellation_effect": "0E-18",
+      "delta_net": "0E-18",
+      "net_change_pct": 0.0
+    },
+    "top_contributions": {
+      "ProductChange": [],
+      "CountryChange": []
+    },
+    "watchlist_members": [],
+    "drillthrough": null,
+    "reference_invoice": {
+      "invoice": {
+        "InvoiceKey": "200200",
+        "InvoiceID": "200200",
+        "WeekStart": "2020-01-13",
+        "InvoiceTimestamp": "2020-01-13 12:00:00",
+        "Class": "sale",
+        "Country": "UK",
+        "CountryUnknown": 0,
+        "LineCount": 1,
+        "GrossUnits": "1000000000000000000",
+        "CancellationUnits": "0",
+        "NetUnits": "1000000000000000000",
+        "WatchlistRank": null,
+        "RulesScore": null,
+        "IsolationForestScore": null,
+        "RuleDriver": null
+      },
+      "lines": [
+        {
+          "LineKey": "[\"Fixture\",\"60\"]",
+          "InvoiceKey": "200200",
+          "SourceSheet": "Fixture",
+          "SourceRow": 60,
+          "StockCode": "00101",
+          "StockCodeUnknown": 0,
+          "Description": "Fixture item",
+          "Country": "UK",
+          "CountryUnknown": 0,
+          "Quantity": 1,
+          "UnitPriceUnits": "1000000000000000000",
+          "GrossUnits": "1000000000000000000",
+          "CancellationUnits": "0",
+          "NetUnits": "1000000000000000000"
+        }
+      ],
+      "line_totals": {
+        "GrossUnits": "1000000000000000000",
+        "CancellationUnits": "0",
+        "NetUnits": "1000000000000000000"
+      }
+    }
+  },
+  "unavailable_comparison": {
+    "bridge_gbp": {
+      "week_start": "2020-01-06",
+      "week_end": "2020-01-12",
+      "prior_week_start": "2019-12-30",
+      "prior_week_end": "2020-01-05",
+      "prior_week_present": true,
+      "is_partial_boundary_week": false,
+      "prior_is_partial_boundary_week": true,
+      "possible_coverage_gap": false,
+      "prior_possible_coverage_gap": true,
+      "observed_day_count": 7,
+      "prior_observed_day_count": 6,
+      "coverage_eligible": true,
+      "prior_coverage_eligible": false,
+      "coverage_reason": "eligible",
+      "prior_coverage_reason": "partial_boundary_and_possible_gap",
+      "comparison_eligible": false,
+      "comparison_reason": "prior_week_ineligible",
+      "current_gross_sales": "70.000000000000000000",
+      "prior_gross_sales": "70.000000000000000000",
+      "current_cancellation_value": "1.000000000000000000",
+      "prior_cancellation_value": "1.000000000000000000",
+      "current_net_value": "69.000000000000000000",
+      "prior_net_value": "69.000000000000000000",
+      "delta_gross": null,
+      "delta_cancellation": null,
+      "cancellation_effect": null,
+      "delta_net": null,
+      "net_change_pct": null
+    },
+    "top_contributions": {
+      "ProductChange": [],
+      "CountryChange": []
+    },
+    "watchlist_members": [],
+    "drillthrough": null,
+    "reference_invoice": {
+      "invoice": {
+        "InvoiceKey": "200100",
+        "InvoiceID": "200100",
+        "WeekStart": "2020-01-06",
+        "InvoiceTimestamp": "2020-01-06 12:00:00",
+        "Class": "sale",
+        "Country": "UK",
+        "CountryUnknown": 0,
+        "LineCount": 1,
+        "GrossUnits": "1000000000000000000",
+        "CancellationUnits": "0",
+        "NetUnits": "1000000000000000000",
+        "WatchlistRank": null,
+        "RulesScore": null,
+        "IsolationForestScore": null,
+        "RuleDriver": null
+      },
+      "lines": [
+        {
+          "LineKey": "[\"Fixture\",\"31\"]",
+          "InvoiceKey": "200100",
+          "SourceSheet": "Fixture",
+          "SourceRow": 31,
+          "StockCode": "00101",
+          "StockCodeUnknown": 0,
+          "Description": "Fixture item",
+          "Country": "UK",
+          "CountryUnknown": 0,
+          "Quantity": 1,
+          "UnitPriceUnits": "1000000000000000000",
+          "GrossUnits": "1000000000000000000",
+          "CancellationUnits": "0",
+          "NetUnits": "1000000000000000000"
+        }
+      ],
+      "line_totals": {
+        "GrossUnits": "1000000000000000000",
+        "CancellationUnits": "0",
+        "NetUnits": "1000000000000000000"
+      }
+    }
+  },
+  "reference_invoice": {
+    "invoice": {
+      "InvoiceKey": "200000",
+      "InvoiceID": "200000",
+      "WeekStart": "2019-12-30",
+      "InvoiceTimestamp": "2019-12-30 12:00:00",
+      "Class": "sale",
+      "Country": "UK",
+      "CountryUnknown": 0,
+      "LineCount": 1,
+      "GrossUnits": "1000000000000000000",
+      "CancellationUnits": "0",
+      "NetUnits": "1000000000000000000",
+      "WatchlistRank": null,
+      "RulesScore": null,
+      "IsolationForestScore": null,
+      "RuleDriver": null
+    },
+    "lines": [
+      {
+        "LineKey": "[\"Fixture\",\"2\"]",
+        "InvoiceKey": "200000",
+        "SourceSheet": "Fixture",
+        "SourceRow": 2,
+        "StockCode": "00101",
+        "StockCodeUnknown": 0,
+        "Description": "Fixture item",
+        "Country": "UK",
+        "CountryUnknown": 0,
+        "Quantity": 1,
+        "UnitPriceUnits": "1000000000000000000",
+        "GrossUnits": "1000000000000000000",
+        "CancellationUnits": "0",
+        "NetUnits": "1000000000000000000"
+      }
+    ],
+    "line_totals": {
+      "GrossUnits": "1000000000000000000",
+      "CancellationUnits": "0",
+      "NetUnits": "1000000000000000000"
+    }
+  }
+}

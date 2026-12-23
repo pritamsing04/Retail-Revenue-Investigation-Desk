@@ -1,0 +1,109 @@
+{
+  "status": "scored",
+  "simulated": true,
+  "pool_count": 87,
+  "injected_count": 15,
+  "alert_limit": 20,
+  "methods": {
+    "rules": {
+      "alert_count": 20,
+      "hits": 15,
+      "precision": 0.75,
+      "alert_keys": [
+        "simulation/unit_price_spike/200804",
+        "simulation/unit_price_spike/200810",
+        "simulation/unit_price_spike/201003",
+        "simulation/unit_price_spike/201016",
+        "simulation/unit_price_spike/201018",
+        "simulation/quantity_spike/200811",
+        "simulation/repeated_line_burst/200806",
+        "simulation/repeated_line_burst/200912",
+        "simulation/repeated_line_burst/200919",
+        "simulation/repeated_line_burst/200922",
+        "simulation/repeated_line_burst/201009",
+        "simulation/quantity_spike/200905",
+        "simulation/quantity_spike/200913",
+        "simulation/quantity_spike/201000",
+        "simulation/quantity_spike/200916",
+        "200800",
+        "200801",
+        "200802",
+        "200803",
+        "200805"
+      ],
+      "hit_keys": [
+        "simulation/unit_price_spike/200804",
+        "simulation/unit_price_spike/200810",
+        "simulation/unit_price_spike/201003",
+        "simulation/unit_price_spike/201016",
+        "simulation/unit_price_spike/201018",
+        "simulation/quantity_spike/200811",
+        "simulation/repeated_line_burst/200806",
+        "simulation/repeated_line_burst/200912",
+        "simulation/repeated_line_burst/200919",
+        "simulation/repeated_line_burst/200922",
+        "simulation/repeated_line_burst/201009",
+        "simulation/quantity_spike/200905",
+        "simulation/quantity_spike/200913",
+        "simulation/quantity_spike/201000",
+        "simulation/quantity_spike/200916"
+      ],
+      "by_type": {
+        "unit_price_spike": {
+          "detected": 5,
+          "injected": 5
+        },
+        "quantity_spike": {
+          "detected": 5,
+          "injected": 5
+        },
+        "repeated_line_burst": {
+          "detected": 5,
+          "injected": 5
+        }
+      }
+    },
+    "isolation_forest": {
+      "alert_count": 20,
+      "hits": 0,
+      "precision": 0.0,
+      "alert_keys": [
+        "C210007",
+        "C210008",
+        "C210009",
+        "200803",
+        "200807",
+        "200815",
+        "200819",
+        "200823",
+        "200827",
+        "200903",
+        "200907",
+        "200911",
+        "200915",
+        "200923",
+        "200927",
+        "201007",
+        "201011",
+        "201015",
+        "201019",
+        "201023"
+      ],
+      "hit_keys": [],
+      "by_type": {
+        "unit_price_spike": {
+          "detected": 0,
+          "injected": 5
+        },
+        "quantity_spike": {
+          "detected": 0,
+          "injected": 5
+        },
+        "repeated_line_burst": {
+          "detected": 0,
+          "injected": 5
+        }
+      }
+    }
+  }
+}

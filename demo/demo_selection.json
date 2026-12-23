@@ -1,0 +1,27 @@
+{
+  "status": "selected",
+  "rule": "Among Phase 2 eligible held-out comparisons with delta_net < 0 and an original watchlist invoice, sort by delta_net ascending then week_start ascending. Drill through to rank 1, then invoice_key.",
+  "observed_weeks": 12,
+  "eligible_comparisons": 9,
+  "heldout_eligible_comparisons": 3,
+  "heldout_eligible_declines": 1,
+  "heldout_weeks": 3,
+  "candidate_count": 1,
+  "blocker": null,
+  "selected": {
+    "week_start": "2020-03-02",
+    "prior_week_start": "2020-02-24",
+    "current_gross_sales": "70.000000000000000000",
+    "prior_gross_sales": "140.000000000000000000",
+    "current_cancellation_value": "1.000000000000000000",
+    "prior_cancellation_value": "1.000000000000000000",
+    "current_net_value": "69.000000000000000000",
+    "prior_net_value": "139.000000000000000000",
+    "delta_gross": "-70.000000000000000000",
+    "delta_cancellation": "0E-18",
+    "cancellation_effect": "0E-18",
+    "delta_net": "-70.000000000000000000",
+    "drill_through_invoice_key": "C210008",
+    "drill_through_rank": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mode": "fixture",
+  "status": "limited",
+  "week": "2020-03-02",
+  "packet_id": "sha256:e5aa06fd6762a57a8004125dc1c38ee4ec7534b22f8583a662f9589f6e569105",
+  "missing_evidence": [
+    "baseline_unassessed"
+  ]
+}

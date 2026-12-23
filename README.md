@@ -1,108 +1,97 @@
 # Retail Revenue Investigation Desk
 
-Phase 1 builds a local DuckDB foundation for investigating historical weekly declines in net transaction value. It ingests the original UCI Online Retail II workbook, preserves source coordinates, and reconciles rows and sterling values through line, invoice, and Monday-start week grains.
+**Analyst question.** When recorded weekly net transaction value falls, how much of the change comes from gross sales versus cancellations, where does it appear by product and country, and which invoices merit a closer look?
 
-## Set up on macOS
+The project traces that question from the UCI workbook through audited DuckDB facts, a weekly investigation notebook, a ranked invoice watchlist, exact Power BI exports, and a cited offline brief.
 
-Install Python 3.11 from [python.org](https://www.python.org/downloads/macos/) or run `brew install python@3.11`. From this directory, run:
+## Verified outcome
 
-```sh
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pytest -q
+| Run | Result |
+| --- | --- |
+| Original Online Retail II workbook | Two worksheets and 1,067,371 source rows reconciled to 1,033,061 accepted lines, 34,310 exclusions, 48,284 invoices, and 106 Monday-start weeks. Accepted net reconciled to **£18,958,777.897999999930457402** at the stored scale. |
+| Observed workbook decline | Recorded net fell **£11,325.88** from 2010-01-04 to 2010-01-11. Gross fell £6,443.59 and cancellation magnitude increased £4,882.29. Both weeks had possible coverage gaps. The workbook yielded zero eligible comparisons or demo candidates under the coverage rule. |
+| Synthetic portfolio demo | The selection rule chose **2020-03-02** against **2020-02-24**. Net fell **£70.00**, from £139.00 to £69.00. Fixture cancellation invoice **`C210008`** links from the rank-one watchlist entry to its original fixture line and brief citation. |
+| Simulated model benchmark | On the synthetic held-out pool of 87 invoices with 15 injected cases, **rules found 15 injected cases among 20 alerts** and **Isolation Forest found zero among 20**. This simple fixture has limited feature variation. The original workbook yielded zero complete training weeks, so workbook model performance is unavailable. |
+
+See the [verified demo bundle](demo/README.md) and [verification record](docs/verification.md) for exact amounts, rank checks, and provenance.
+
+Coverage is estimated from observed source dates. Cancellation rate is the ratio of cancellation invoices to recorded sale and cancellation invoice events. The baseline is descriptive. The injection benchmark uses simulated edits, and watchlist entries are review leads. Product and country allocations each reconcile the same net change and describe where it occurred.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    W[UCI workbook] --> A[Ingestion and exclusion audit]
+    A --> D[(DuckDB facts)]
+    D --> E[Weekly bridge, contributions and baseline]
+    E --> N[EDA notebook]
+    D --> S[Time split, rules and Isolation Forest]
+    S --> V[Watchlist and demo selection]
+    E --> P[Power BI CSV and schema package]
+    V --> P
+    E --> B[Evidence packet and validation]
+    V --> B
+    B --> M[Cited investigation brief]
 ```
 
-## Build and inspect
+## Dataset
 
-Follow the [data acquisition guide](docs/data.md) to place the workbook in `data/raw/`. The paths below are examples and can be changed independently.
+Daqing Chen (2012), *Online Retail II*, UCI Machine Learning Repository, DOI **10.24432/C5CG6D**. The dataset is licensed under CC BY 4.0. Download the original two-sheet `online_retail_II.xlsx` with the [acquisition guide](docs/data.md). [UCI dataset and attribution](https://archive.ics.uci.edu/dataset/502/online%2Bretail%2Bii) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-```sh
-python -m retail_desk.build \
-  --workbook data/raw/online_retail_II.xlsx \
-  --db outputs/desk.duckdb \
-  --out outputs/audit
+## Reproduce on macOS
 
-python -m retail_desk.build \
-  --workbook data/raw/online_retail_II.xlsx \
-  --db outputs/rebuild/desk.duckdb \
-  --out outputs/rebuild/audit
-
-diff -r outputs/audit outputs/rebuild/audit
-```
-
-The [data contract and decisions](docs/data_contract.md) describe the tables, exclusion reasons, audit files, and quality checks. Successful builds replace their named outputs and are idempotent for the same workbook and dependency versions. Close writers before rebuilding over an existing database. Raw files and generated outputs stay under the ignored `data/` and `outputs/` directories.
-
-Run the SQL smoke check with the installed Python package:
+Open a terminal at the repository root and place the original workbook at `data/raw/online_retail_II.xlsx` or change `WORKBOOK` below. Choose a fresh `RUN` directory for each full run. The [verified dependencies](docs/verified_dependencies.txt) record the exact environment used for the portfolio handoff.
 
 ```sh
-python - outputs/desk.duckdb <<'PY'
-from pathlib import Path
-import sys
-import duckdb
-
-with duckdb.connect(sys.argv[1], read_only=True) as db:
-    for statement in db.extract_statements(Path("sql/smoke.sql").read_text()):
-        db.sql(statement.query).show(max_rows=12, max_width=360)
-PY
+RUN="$PWD/outputs/portfolio"
+WORKBOOK="$PWD/data/raw/online_retail_II.xlsx"
+bash scripts/setup_portfolio.sh "$RUN" &&
+  source "$RUN/.venv/bin/activate" &&
+  python --version &&
+  python -m pytest -q
 ```
 
-The first result previews chronological weekly values. The second traces an accepted line to its workbook sheet and Excel row, its invoice, and the invoice's week.
+The setup script reuses the project’s Python 3.11 when available and otherwise looks for `python3.11` on your PATH. If it cannot find either, install Python 3.11 or set `PYTHON311` to its executable path. Dependencies install into the run environment. Continue only after the block reports Python 3.11 and passing tests.
 
-## Phase 2 investigation
-
-Register the views and export the tables from an audited Phase 1 database:
+Run the stages in order. The [rebuild script](scripts/rebuild_portfolio.sh) runs ingestion, investigation, scoring and demo selection, Power BI export, then the offline brief. It selects the Phase 3 demo Monday when available and otherwise uses the unavailable comparison from the SQL expectations.
 
 ```sh
-source .venv/bin/activate
-python -m retail_desk.investigate --db outputs/desk.duckdb --out outputs/analysis
-python -m pytest -q
+bash scripts/rebuild_portfolio.sh "$WORKBOOK" "$RUN/workbook" &&
+RETAIL_DESK_DB="$RUN/workbook/desk.duckdb" "$RUN/.venv/bin/python" -m nbconvert --to notebook --execute \
+  --ExecutePreprocessor.kernel_name=python3 --output-dir="$RUN/notebook" \
+  notebooks/02_revenue_investigation.ipynb
+
+python -m retail_desk.portfolio_fixture --out "$RUN/fixture.xlsx"
+bash scripts/rebuild_portfolio.sh "$RUN/fixture.xlsx" "$RUN/fixture"
 ```
 
-To execute the [notebook](notebooks/02_revenue_investigation.ipynb) headlessly from this directory:
+Regenerate just the offline demo brief with the fixture database. For an original-workbook limited brief, use `"$RUN/workbook/desk.duckdb"` and Monday `2009-12-07`.
 
 ```sh
-python -m pip install -r requirements-notebook.txt
-RETAIL_DESK_DB="$PWD/outputs/desk.duckdb" jupyter nbconvert \
-  --to notebook --execute --ExecutePreprocessor.kernel_name=python3 \
-  --output-dir=outputs/analysis notebooks/02_revenue_investigation.ipynb
+python -m retail_desk.brief --db "$RUN/fixture/desk.duckdb" --week 2020-03-02 \
+  --mode fixture --out "$RUN/fixture-brief-rerun"
 ```
 
-See the [methods and Phase 3 handoff](docs/investigation_methods.md) for eligibility, statistical interpretation, and the findings from the original workbook.
-
-## Phase 3 invoice watchlist
-
-Use a database with Phase 1 and Phase 2 already built.
+To compare full rebuilds and export a compact evidence copy under your run directory:
 
 ```sh
-source .venv/bin/activate
-python -m pip install -r requirements-model.txt
-python -m retail_desk.score --db outputs/desk.duckdb --out outputs/model
-python -m pytest -q
+bash scripts/rebuild_portfolio.sh "$WORKBOOK" "$RUN/workbook-rebuild"
+bash scripts/rebuild_portfolio.sh "$RUN/fixture.xlsx" "$RUN/fixture-rebuild"
+python scripts/verify_portfolio.py --run "$RUN" --workbook "$WORKBOOK" --demo-dir "$RUN/demo"
 ```
 
-See the [feature dictionary, benchmark methods, and Power BI contract](docs/scoring_methods.md). The original workbook yields zero complete weeks under the Phase 2 convention. The command records that blocker and publishes an empty score table and watchlist. The Phase 3 fixture tests exercise the populated path separately.
+Demo selection considers eligible held-out weeks with negative net change and an original watchlist invoice. It sorts by largest decline, then earliest Monday, and uses the first watchlist rank with invoice key as a tie-break. In the synthetic run, one week qualifies. The forest sets the watchlist order independently of the simulated rules comparison.
 
-## Phase 4 Power BI package
+Raw data, database files, generated bulk outputs, virtual environments, and local credential files stay outside Git history.
 
-Generate the exact CSV package from the Phase 1–3 database and demo record:
+## Delivery status
 
-```sh
-source .venv/bin/activate
-python -m retail_desk.export_powerbi --db outputs/desk.duckdb --out outputs/powerbi
-```
+**Power BI assets verified on Mac. Desktop authoring and hands-on verification pending.** The workbook CSVs preserve exact scale-18 integer units, which exceed Power BI Whole Number capacity. An authored report and screenshots become deliverable after a compatible money representation, an eligible workbook demo decision, and the Desktop checks. [Windows authoring](powerbi/authoring.md) · [Reconciliation checklist](powerbi/reconciliation.md)
 
-Use `--demo` if the Phase 3 JSON is stored somewhere other than the database folder's `model/demo_selection.json`. The workbook exports reconcile exactly, but their scale-18 units exceed Power BI Whole Number capacity. The manifest records the blocked import. Phase 3 also supplied no eligible demo week.
+**Offline brief verified.** The live adapter's failure paths and response validation were tested locally. A credentialed live run remains pending. [Brief usage and evidence policy](docs/brief.md)
 
-The [Windows authoring guide](powerbi/authoring.md), [Power Query loader](powerbi/ImportTable.pq), [DAX measures](powerbi/measures.dax), and [reconciliation checklist](powerbi/reconciliation.md) cover the two-page report setup and verification.
+## Interview materials
 
-## Phase 5 investigation brief
-
-```sh
-source .venv/bin/activate
-python -m pip install -r requirements-brief.txt
-python -m retail_desk.brief --db outputs/desk.duckdb --week 2009-12-07 \
-  --mode fixture --out outputs/brief-limited
-```
-
-That original-workbook week produces a limited brief because the comparison is ineligible. The [evidence policy and usage guide](docs/brief.md) shows how to run the eligible test fixture, configure the live adapter, and verify the outputs before reuse.
+- [Two-minute demo script](docs/demo_script.md)
+- [Interview discussion guide](docs/interview_guide.md)
+- [Resume bullets](docs/resume_bullets.md)

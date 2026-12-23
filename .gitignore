@@ -18,3 +18,6 @@ invoice_exceptions.csv
 duplicate_groups.csv
 .retail-build-*/
 .retail-audit-*/
+.env
+.env.*
+!.env.example

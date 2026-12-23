@@ -1,0 +1,161 @@
+{
+  "schema_version": "retail-response/v1",
+  "week": "2020-03-02",
+  "packet_id": "sha256:e5aa06fd6762a57a8004125dc1c38ee4ec7534b22f8583a662f9589f6e569105",
+  "claims": [
+    {
+      "ref": "weekly_bridge/2020-03-02/current_gross_sales",
+      "kind": "current_gross_sales",
+      "value": "70000000000000000000",
+      "unit": "GBP_scaled",
+      "direction": "positive"
+    },
+    {
+      "ref": "weekly_bridge/2020-03-02/current_cancellation_value",
+      "kind": "current_cancellation_value",
+      "value": "1000000000000000000",
+      "unit": "GBP_scaled",
+      "direction": "positive"
+    },
+    {
+      "ref": "weekly_bridge/2020-03-02/current_net_value",
+      "kind": "current_net_value",
+      "value": "69000000000000000000",
+      "unit": "GBP_scaled",
+      "direction": "positive"
+    },
+    {
+      "ref": "weekly_bridge/2020-03-02/prior_gross_sales",
+      "kind": "prior_gross_sales",
+      "value": "140000000000000000000",
+      "unit": "GBP_scaled",
+      "direction": "positive"
+    },
+    {
+      "ref": "weekly_bridge/2020-03-02/prior_cancellation_value",
+      "kind": "prior_cancellation_value",
+      "value": "1000000000000000000",
+      "unit": "GBP_scaled",
+      "direction": "positive"
+    },
+    {
+      "ref": "weekly_bridge/2020-03-02/prior_net_value",
+      "kind": "prior_net_value",
+      "value": "139000000000000000000",
+      "unit": "GBP_scaled",
+      "direction": "positive"
+    },
+    {
+      "ref": "weekly_bridge/2020-03-02/delta_net",
+      "kind": "delta_net",
+      "value": "-70000000000000000000",
+      "unit": "GBP_scaled",
+      "direction": "negative"
+    },
+    {
+      "ref": "weekly_bridge/2020-03-02/delta_gross",
+      "kind": "delta_gross",
+      "value": "-70000000000000000000",
+      "unit": "GBP_scaled",
+      "direction": "negative"
+    },
+    {
+      "ref": "weekly_bridge/2020-03-02/delta_cancellation",
+      "kind": "delta_cancellation",
+      "value": "0",
+      "unit": "GBP_scaled",
+      "direction": "zero"
+    },
+    {
+      "ref": "weekly_bridge/2020-03-02/cancellation_effect",
+      "kind": "cancellation_effect",
+      "value": "0",
+      "unit": "GBP_scaled",
+      "direction": "zero"
+    },
+    {
+      "ref": "weekly_bridge/2020-03-02/net_change_basis_points",
+      "kind": "net_change_basis_points",
+      "value": "-5036",
+      "unit": "basis_points",
+      "direction": "negative"
+    },
+    {
+      "ref": "cancellation_baseline/2020-03-02/invoice_count",
+      "kind": "invoice_count",
+      "value": "29",
+      "unit": "invoice_count",
+      "direction": "positive"
+    },
+    {
+      "ref": "cancellation_baseline/2020-03-02/cancellation_invoice_count",
+      "kind": "cancellation_invoice_count",
+      "value": "1",
+      "unit": "invoice_count",
+      "direction": "positive"
+    },
+    {
+      "ref": "cancellation_baseline/2020-03-02/eligible_baseline_count",
+      "kind": "eligible_baseline_count",
+      "value": "0",
+      "unit": "week_count",
+      "direction": "zero"
+    },
+    {
+      "ref": "cancellation_baseline/2020-03-02/observed_rate_basis_points",
+      "kind": "observed_rate_basis_points",
+      "value": "345",
+      "unit": "basis_points",
+      "direction": "positive"
+    },
+    {
+      "ref": "product_contributions/2020-03-02/0/00101",
+      "kind": "product_change",
+      "dimension_key": "00101",
+      "is_unknown": false,
+      "rank": 1,
+      "value": "-70000000000000000000",
+      "unit": "GBP_scaled",
+      "direction": "negative"
+    },
+    {
+      "ref": "country_contributions/2020-03-02/0/UK",
+      "kind": "country_change",
+      "dimension_key": "UK",
+      "is_unknown": false,
+      "rank": 1,
+      "value": "-70000000000000000000",
+      "unit": "GBP_scaled",
+      "direction": "negative"
+    }
+  ],
+  "invoices": [
+    {
+      "ref": "invoice_watchlist/2020-03-02/C210008",
+      "invoice_key": "C210008",
+      "invoice_id": "C210008",
+      "rank": 1,
+      "net_units": "-1000000000000000000",
+      "unit": "GBP_scaled"
+    },
+    {
+      "ref": "invoice_watchlist/2020-03-02/200903",
+      "invoice_key": "200903",
+      "invoice_id": "200903",
+      "rank": 2,
+      "net_units": "4000000000000000000",
+      "unit": "GBP_scaled"
+    },
+    {
+      "ref": "invoice_watchlist/2020-03-02/200907",
+      "invoice_key": "200907",
+      "invoice_id": "200907",
+      "rank": 3,
+      "net_units": "4000000000000000000",
+      "unit": "GBP_scaled"
+    }
+  ],
+  "missing_evidence": [
+    "baseline_unassessed"
+  ]
+}
