@@ -1,0 +1,90 @@
+// Create each measure separately. Set the GBP measures to currency and Net Change Pct to percentage.
+
+Gross =
+DIVIDE(COALESCE(SUM(Invoice[GrossUnits]), 0), MAX(Settings[MoneyScale]))
+
+Cancellation =
+DIVIDE(COALESCE(SUM(Invoice[CancellationUnits]), 0), MAX(Settings[MoneyScale]))
+
+Net =
+[Gross] - [Cancellation]
+
+Comparable =
+HASONEVALUE('Week'[WeekStart]) && SELECTEDVALUE('Week'[ComparisonEligible], 0) = 1
+
+Prior Gross =
+VAR W = SELECTEDVALUE('Week'[WeekStart])
+RETURN IF([Comparable], CALCULATE([Gross], REMOVEFILTERS('Week'), 'Week'[WeekStart] = W - 7))
+
+Prior Cancellation =
+VAR W = SELECTEDVALUE('Week'[WeekStart])
+RETURN IF([Comparable], CALCULATE([Cancellation], REMOVEFILTERS('Week'), 'Week'[WeekStart] = W - 7))
+
+Prior Net =
+IF([Comparable], [Prior Gross] - [Prior Cancellation])
+
+Gross Change =
+IF([Comparable], [Gross] - [Prior Gross])
+
+Cancellation Effect =
+IF([Comparable], [Prior Cancellation] - [Cancellation])
+
+Net Change =
+IF([Comparable], [Net] - [Prior Net])
+
+Net Change Pct =
+IF([Comparable] && [Prior Net] > 0, DIVIDE([Net Change], [Prior Net]))
+
+Bridge Value =
+IF(
+    [Comparable],
+    SWITCH(
+        SELECTEDVALUE(BridgeStep[SortOrder]),
+        1, [Prior Net],
+        2, [Gross Change],
+        3, [Cancellation Effect]
+    )
+)
+
+Product Delta =
+IF([Comparable], DIVIDE(SUM(ProductChange[DeltaNetUnits]), MAX(Settings[MoneyScale])))
+
+Country Delta =
+IF([Comparable], DIVIDE(SUM(CountryChange[DeltaNetUnits]), MAX(Settings[MoneyScale])))
+
+Coverage Status =
+IF(
+    HASONEVALUE('Week'[WeekStart]),
+    SELECTEDVALUE('Week'[CoverageMessage]),
+    "Select one eligible week to compare."
+)
+
+Watchlist Status =
+SWITCH(
+    TRUE(),
+    NOT HASONEVALUE('Week'[WeekStart]), "Select one week to see its invoice watchlist.",
+    SELECTEDVALUE('Week'[ScoredInvoiceCount], 0) = 0, "No scored invoices for this week under model coverage.",
+    SELECTEDVALUE('Week'[WatchlistCount], 0) = 0, "No watchlist invoices for this week.",
+    BLANK()
+)
+
+Invoice Gross =
+IF(HASONEVALUE(Invoice[InvoiceKey]), DIVIDE(SUM(Invoice[GrossUnits]), MAX(Settings[MoneyScale])))
+
+Invoice Cancellation =
+IF(HASONEVALUE(Invoice[InvoiceKey]), DIVIDE(SUM(Invoice[CancellationUnits]), MAX(Settings[MoneyScale])))
+
+Invoice Net =
+IF(HASONEVALUE(Invoice[InvoiceKey]), DIVIDE(SUM(Invoice[NetUnits]), MAX(Settings[MoneyScale])))
+
+Line Price =
+IF(HASONEVALUE('Line'[LineKey]), DIVIDE(SELECTEDVALUE('Line'[UnitPriceUnits]), MAX(Settings[MoneyScale])))
+
+Line Gross =
+DIVIDE(SUM('Line'[GrossUnits]), MAX(Settings[MoneyScale]))
+
+Line Cancellation =
+DIVIDE(SUM('Line'[CancellationUnits]), MAX(Settings[MoneyScale]))
+
+Line Net =
+DIVIDE(SUM('Line'[NetUnits]), MAX(Settings[MoneyScale]))

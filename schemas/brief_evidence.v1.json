@@ -1,0 +1,643 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Approved retail investigation evidence packet",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "retail-evidence/v1"
+    },
+    "week": {
+      "type": "string",
+      "format": "date"
+    },
+    "packet_id": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "money_scale": {
+      "const": "1000000000000000000"
+    },
+    "week_pair": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "prior_week": {
+          "type": "string",
+          "format": "date"
+        },
+        "comparison_eligible": {
+          "type": "boolean"
+        },
+        "comparison_reason": {
+          "enum": [
+            "eligible",
+            "week_not_found",
+            "missing_prior_week",
+            "both_weeks_ineligible",
+            "current_week_ineligible",
+            "prior_week_ineligible"
+          ]
+        },
+        "coverage_reason": {
+          "enum": [
+            "eligible",
+            "partial_boundary",
+            "possible_coverage_gap",
+            "partial_boundary_and_possible_gap",
+            "missing_week",
+            null
+          ]
+        },
+        "prior_coverage_reason": {
+          "enum": [
+            "eligible",
+            "partial_boundary",
+            "possible_coverage_gap",
+            "partial_boundary_and_possible_gap",
+            "missing_week",
+            null
+          ]
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "view": {
+              "enum": [
+                "weekly_bridge",
+                "product_contributions",
+                "country_contributions",
+                "cancellation_baseline",
+                "invoice_watchlist"
+              ]
+            },
+            "key": {
+              "type": "object",
+              "properties": {
+                "week_start": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "invoice_key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "country": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "country_unknown": {
+                  "type": "boolean"
+                },
+                "stock_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "stock_code_unknown": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "week_start"
+              ],
+              "additionalProperties": false
+            },
+            "field": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "view",
+            "key",
+            "field"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ref",
+        "prior_week",
+        "comparison_eligible",
+        "comparison_reason",
+        "coverage_reason",
+        "prior_coverage_reason",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "kind": {
+            "enum": [
+              "current_gross_sales",
+              "current_cancellation_value",
+              "current_net_value",
+              "prior_gross_sales",
+              "prior_cancellation_value",
+              "prior_net_value",
+              "delta_net",
+              "delta_gross",
+              "delta_cancellation",
+              "cancellation_effect",
+              "net_change_basis_points",
+              "invoice_count",
+              "cancellation_invoice_count",
+              "eligible_baseline_count",
+              "observed_rate_basis_points",
+              "baseline_median_basis_points",
+              "baseline_mad_basis_points",
+              "baseline_threshold_basis_points"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]*)$",
+            "maxLength": 43
+          },
+          "unit": {
+            "enum": [
+              "GBP_scaled",
+              "basis_points",
+              "invoice_count",
+              "week_count"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "positive",
+              "negative",
+              "zero"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "view": {
+                "enum": [
+                  "weekly_bridge",
+                  "product_contributions",
+                  "country_contributions",
+                  "cancellation_baseline",
+                  "invoice_watchlist"
+                ]
+              },
+              "key": {
+                "type": "object",
+                "properties": {
+                  "week_start": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "invoice_key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "country": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "country_unknown": {
+                    "type": "boolean"
+                  },
+                  "stock_code": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "stock_code_unknown": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "week_start"
+                ],
+                "additionalProperties": false
+              },
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "required": [
+              "view",
+              "key",
+              "field"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "ref",
+          "kind",
+          "value",
+          "unit",
+          "direction",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 18
+    },
+    "contributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "kind": {
+            "enum": [
+              "product_change",
+              "country_change"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]*)$",
+            "maxLength": 43
+          },
+          "unit": {
+            "enum": [
+              "GBP_scaled"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "positive",
+              "negative",
+              "zero"
+            ]
+          },
+          "dimension_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "is_unknown": {
+            "type": "boolean"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "view": {
+                "enum": [
+                  "weekly_bridge",
+                  "product_contributions",
+                  "country_contributions",
+                  "cancellation_baseline",
+                  "invoice_watchlist"
+                ]
+              },
+              "key": {
+                "type": "object",
+                "properties": {
+                  "week_start": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "invoice_key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "country": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "country_unknown": {
+                    "type": "boolean"
+                  },
+                  "stock_code": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "stock_code_unknown": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "week_start"
+                ],
+                "additionalProperties": false
+              },
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "required": [
+              "view",
+              "key",
+              "field"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "ref",
+          "kind",
+          "value",
+          "unit",
+          "direction",
+          "dimension_key",
+          "is_unknown",
+          "rank",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 12
+    },
+    "baseline": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "status": {
+              "enum": [
+                "flagged",
+                "within_threshold",
+                "unassessed"
+              ]
+            },
+            "reason": {
+              "enum": [
+                "target_ineligible_coverage",
+                "target_below_100_invoices",
+                "insufficient_baseline_weeks",
+                "zero_baseline_mad",
+                null
+              ]
+            },
+            "window_start": {
+              "type": "string",
+              "format": "date"
+            },
+            "window_end": {
+              "type": "string",
+              "format": "date"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "view": {
+                  "enum": [
+                    "weekly_bridge",
+                    "product_contributions",
+                    "country_contributions",
+                    "cancellation_baseline",
+                    "invoice_watchlist"
+                  ]
+                },
+                "key": {
+                  "type": "object",
+                  "properties": {
+                    "week_start": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "invoice_key": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    "country": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    "country_unknown": {
+                      "type": "boolean"
+                    },
+                    "stock_code": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    "stock_code_unknown": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "week_start"
+                  ],
+                  "additionalProperties": false
+                },
+                "field": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "view",
+                "key",
+                "field"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ref",
+            "status",
+            "reason",
+            "window_start",
+            "window_end",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "invoices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "invoice_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "invoice_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "net_units": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]*)$",
+            "maxLength": 43
+          },
+          "unit": {
+            "enum": [
+              "GBP_scaled"
+            ]
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "transaction_class": {
+            "enum": [
+              "sale",
+              "cancellation"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "view": {
+                "enum": [
+                  "weekly_bridge",
+                  "product_contributions",
+                  "country_contributions",
+                  "cancellation_baseline",
+                  "invoice_watchlist"
+                ]
+              },
+              "key": {
+                "type": "object",
+                "properties": {
+                  "week_start": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "invoice_key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "country": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "country_unknown": {
+                    "type": "boolean"
+                  },
+                  "stock_code": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "stock_code_unknown": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "week_start"
+                ],
+                "additionalProperties": false
+              },
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "required": [
+              "view",
+              "key",
+              "field"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "ref",
+          "invoice_key",
+          "invoice_id",
+          "net_units",
+          "unit",
+          "rank",
+          "transaction_class",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 3
+    },
+    "missing_evidence": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "week_not_found",
+          "prior_week_missing",
+          "current_week_ineligible",
+          "prior_week_ineligible",
+          "comparison_unavailable",
+          "bridge_values_missing",
+          "net_change_pct_nonpositive_prior",
+          "product_changes_missing",
+          "country_changes_missing",
+          "no_negative_product_change",
+          "no_negative_country_change",
+          "baseline_missing",
+          "baseline_values_missing",
+          "baseline_unassessed",
+          "watchlist_empty"
+        ]
+      },
+      "maxItems": 15,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "week",
+    "packet_id",
+    "money_scale",
+    "week_pair",
+    "metrics",
+    "contributions",
+    "baseline",
+    "invoices",
+    "missing_evidence"
+  ],
+  "additionalProperties": false
+}
