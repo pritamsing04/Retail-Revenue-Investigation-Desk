@@ -4,6 +4,16 @@
 
 The project traces that question from the UCI workbook through audited DuckDB facts, a weekly investigation notebook, a ranked invoice watchlist, exact Power BI exports, and a cited offline brief.
 
+## View the project
+
+Open the [live browser walkthrough](https://pritamsing04.github.io/Retail-Revenue-Investigation-Desk/). Start with **Original data** to see the dataset source and the observed decline, then switch to **Simulated demo** to follow the product, country, and invoice evidence. The walkthrough needs only a browser. You can also send someone the HTML file. The walkthrough displays Indian rupees using the exchange rate cited on the page, and its linked source evidence uses the original British pounds.
+
+On macOS, open it from the repository root:
+
+```sh
+open docs/index.html
+```
+
 ## Verified outcome
 
 | Run | Result |

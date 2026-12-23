@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Revenue Investigation Desk</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f6f5ef;
+    --ink: #1c3029;
+    --muted: #50645a;
+    --line: #d8dfd5;
+    --green: #175b47;
+    --mint: #d5eddb;
+    --red: #9a392a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+  a { color: var(--green); text-underline-offset: 3px; }
+  button, input { font: inherit; }
+  :focus-visible { outline: 3px solid #a2531b; outline-offset: 4px; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap, .section-head, .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header .wrap { min-height: 70px; }
+  .brand { font-weight: 760; letter-spacing: -.025em; }
+  .brand::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 10px; border-radius: 3px; background: #347960; }
+  header a { font-size: .9rem; }
+  .hero { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 52px; padding-block: 52px; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.045em; line-height: 1.05; }
+  h1 { font-size: clamp(2.8rem, 6vw, 5.35rem); max-width: 700px; }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  h3 { font-size: 1rem; }
+  .intro { color: var(--muted); max-width: 57ch; margin-top: 18px; }
+  .source { border-radius: 16px; background: #173b30; padding: 24px; color: #f6fff8; }
+  .source a { color: #c3e9c9; }
+  .source p { color: #d4e7dc; margin: 8px 0 14px; font-size: .92rem; }
+  .source dl, .metrics { margin: 0; }
+  .source dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-top: 1px solid #4e6c5e; padding-top: 12px; margin-top: 17px; }
+  .source dd { margin: 0; font-weight: 700; font-size: 1.3rem; }
+  .source dt { color: #d4e7dc; font-size: .78rem; }
+  .desk { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+  .section-head { flex-wrap: wrap; margin-bottom: 16px; }
+  .switch { padding: 4px; margin: 0; display: flex; gap: 4px; border: 1px solid var(--line); border-radius: 12px; background: #f2f5ef; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .choice label { display: block; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: .85rem; font-weight: 650; }
+  .choice input:checked + label { background: var(--green); color: #fff; }
+  .choice input:focus-visible + label { outline: 3px solid #a2531b; outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  .currency-note { margin-bottom: 12px; color: var(--muted); font-size: .85rem; }
+  .case-note { margin: 0 0 18px; color: var(--muted); max-width: 88ch; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .metric { background: #f2f5ef; border-radius: 12px; padding: 14px 16px; }
+  .metric dt, .eyebrow { color: var(--muted); font-size: .82rem; font-weight: 650; }
+  .metric dd { margin: 2px 0 0; font-size: clamp(1.1rem, 3vw, 1.8rem); font-weight: 720; letter-spacing: -.04em; }
+  .metric time { display: block; font-size: .78rem; color: var(--muted); }
+  .negative { color: var(--red); }
+  .grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 12px; margin-top: 12px; }
+  .panel { border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+  .bridge { list-style: none; padding: 0; margin: 12px 0 0; }
+  .bridge li + li { margin-top: 11px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: .9rem; }
+  .track { background: #f2ede8; height: 7px; border-radius: 5px; margin-top: 4px; }
+  .track span { display: block; width: var(--share); height: 100%; border-radius: inherit; background: #a95642; }
+  .track .secondary { background: #c48b54; }
+  .contributors { margin: 8px 0; }
+  .contributors .row { padding-block: 4px; border-bottom: 1px solid var(--line); }
+  .contributors dd { margin: 0; font-weight: 650; }
+  .panel p, details { font-size: .9rem; }
+  .panel p { margin-top: 8px; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--green); font-weight: 700; padding-block: 5px; }
+  .trace { background: #f2f5ef; padding: 10px 12px; border-radius: 8px; margin-top: 6px; }
+  .trace p:first-child { margin-top: 0; }
+  .case-link { display: inline-block; margin-top: 14px; font-size: .9rem; }
+  .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-block: 28px; }
+  .process p { color: var(--muted); font-size: .87rem; margin-top: 4px; }
+  footer { border-top: 1px solid var(--line); font-size: .84rem; color: var(--muted); }
+  .footer-row { min-height: 58px; flex-wrap: wrap; padding-block: 10px; }
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 32px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { width: calc(100% - 24px); }
+    .desk { padding: 14px; }
+    .grid, .process { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .metric { padding: 8px 10px; }
+    .metric:last-child { grid-column: 1 / -1; }
+    .metric dt, .metric time { font-size: .73rem; }
+    .metric dd { font-size: clamp(.98rem, 4.1vw, 1.4rem); }
+    .process { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand">Retail Revenue Investigation Desk</span>
+    <a href="https://github.com/pritamsing04/Retail-Revenue-Investigation-Desk">Project repository</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="project-title">
+    <div>
+      <h1 id="project-title">Why did weekly revenue fall?</h1>
+      <p class="intro">Compare two weeks of recorded sales, see how sales and cancellations contributed to the change, and follow an example invoice back to its spreadsheet row.</p>
+    </div>
+    <aside class="source" aria-labelledby="source-title">
+      <h3 id="source-title">Where the data came from</h3>
+      <p>Online Retail II contains real transactions from a UK-based online retailer between December 2009 and December 2011. Daqing Chen made the dataset available through the UCI Machine Learning Repository under CC BY 4.0.</p>
+      <a href="https://archive.ics.uci.edu/dataset/502/online%2Bretail%2Bii">View the original dataset and workbook ↗</a>
+      <dl>
+        <div><dt>Source rows</dt><dd>1,067,371</dd></div>
+        <div><dt>Weeks with recorded activity</dt><dd>106</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section class="desk" aria-labelledby="desk-title">
+    <div class="section-head">
+      <h2 id="desk-title">Explore the investigation</h2>
+      <fieldset class="switch">
+        <legend class="sr">Choose a case</legend>
+        <div class="choice"><input type="radio" name="case" id="choose-workbook" value="workbook" checked><label for="choose-workbook">Original data</label></div>
+        <div class="choice"><input type="radio" name="case" id="choose-demo" value="demo"><label for="choose-demo">Simulated demo</label></div>
+      </fieldset>
+    </div>
+    <p class="currency-note">Figures are in Indian rupees (INR), converted at ₹120.8525 per British pound and rounded to the nearest paise. <a href="https://www.bankofengland.co.uk/boeapps/database/fromshowcolumns.asp?CSVF=TT&amp;DAT=RNG&amp;FD=1&amp;FM=Jan&amp;FNY=Y&amp;FY=2021&amp;Filter=N&amp;FromSeries=1&amp;SeriesCodes=XUALBK97&amp;TD=28&amp;TM=Sep&amp;TY=2026&amp;ToSeries=50&amp;Travel=NIxAZxSUx&amp;UsingCodes=Y&amp;VPD=Y&amp;html.x=66&amp;html.y=26&amp;title=XUALBK97">Bank of England rate, 31 December 2025 ↗</a></p>
+    <p id="case-status" class="sr" role="status"></p>
+    <noscript><style>.switch { display: none; } #demo[hidden] { display: block !important; margin-top: 24px; }</style></noscript>
+
+    <section id="workbook" aria-label="Original data">
+      <p class="case-note">These are the amounts recorded in the original workbook. Both weeks had possible gaps in transaction coverage, so the project excluded this pair from its qualified comparisons.</p>
+      <dl class="metrics">
+        <div class="metric"><dt>Previous net sales</dt><dd>₹2,01,09,081.34</dd><time datetime="2010-01-04">Week of Jan 4, 2010</time></div>
+        <div class="metric"><dt>Current net sales</dt><dd>₹1,87,40,320.42</dd><time datetime="2010-01-11">Week of Jan 11, 2010</time></div>
+        <div class="metric"><dt>Change in net sales</dt><dd class="negative">−₹13,68,760.91</dd></div>
+      </dl>
+      <div class="grid">
+        <div class="panel">
+          <h3>What changed</h3>
+          <ul class="bridge">
+            <li><div class="row"><span>Lower gross sales</span><strong class="negative">−₹7,78,723.96</strong></div><div class="track" aria-hidden="true"><span style="--share: 56.89%"></span></div></li>
+            <li><div class="row"><span>Higher cancellation value</span><strong class="negative">−₹5,90,036.95</strong></div><div class="track" aria-hidden="true"><span class="secondary" style="--share: 43.11%"></span></div></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Trace a real invoice</h3>
+          <p>This separate example comes from December 1, 2009. It shows how an invoice total ties back to the original workbook.</p>
+          <details>
+            <summary>Inspect invoice 489434</summary>
+            <div class="trace"><p><strong>₹61,066.77</strong> across eight lines in the <em>Year 2009-2010</em> worksheet, rows 2–9.</p><p>Row 2 records 12 units at about ₹839.92 each, for a line total of <strong>₹10,079.10</strong>.</p><p><a href="https://github.com/pritamsing04/Retail-Revenue-Investigation-Desk/blob/main/demo/source_trace.json">See the verified row trace (GBP) ↗</a></p></div>
+          </details>
+        </div>
+      </div>
+      <a class="case-link" href="https://github.com/pritamsing04/Retail-Revenue-Investigation-Desk/blob/main/demo/workbook_summary.json">View the workbook reconciliation and weekly figures (GBP) ↗</a>
+    </section>
+
+    <section id="demo" aria-label="Simulated demo" hidden>
+      <p class="case-note">This example uses simulated transactions. It shows how the project breaks down an eligible weekly comparison and ranks invoices for review.</p>
+      <dl class="metrics">
+        <div class="metric"><dt>Previous net sales</dt><dd>₹16,798.50</dd><time datetime="2020-02-24">Week of Feb 24, 2020</time></div>
+        <div class="metric"><dt>Current net sales</dt><dd>₹8,338.82</dd><time datetime="2020-03-02">Week of Mar 2, 2020</time></div>
+        <div class="metric"><dt>Change in net sales</dt><dd class="negative">−₹8,459.68</dd></div>
+      </dl>
+      <div class="grid">
+        <div class="panel">
+          <h3>What changed</h3>
+          <ul class="bridge">
+            <li><div class="row"><span>Lower gross sales</span><strong class="negative">−₹8,459.68</strong></div><div class="track" aria-hidden="true"><span style="--share: 100%"></span></div></li>
+            <li><div class="row"><span>Cancellation effect</span><strong>₹0.00</strong></div><div class="track" aria-hidden="true"></div></li>
+          </ul>
+          <p>Gross sales fell from ₹16,919.35 to ₹8,459.68. Cancellations stayed at ₹120.85 in both weeks.</p>
+        </div>
+        <div class="panel">
+          <h3>Where the decline appeared</h3>
+          <dl class="contributors">
+            <div class="row"><dt>Product 00101</dt><dd class="negative">−₹8,459.68</dd></div>
+            <div class="row"><dt>United Kingdom</dt><dd class="negative">−₹8,459.68</dd></div>
+          </dl>
+          <p>Product and country are two views of the same ₹8,459.68 decline.</p>
+          <details>
+            <summary>Inspect the top-ranked invoice C210008</summary>
+            <div class="trace"><p>The watchlist flagged this simulated cancellation for review. Its single line came from row 291 of the <em>Fixture</em> worksheet.</p><p>−1 unit × ₹120.85 = <strong>−₹120.85</strong>.</p><p><a href="https://github.com/pritamsing04/Retail-Revenue-Investigation-Desk/blob/main/demo/source_trace.json">See the verified row trace (GBP) ↗</a></p></div>
+          </details>
+        </div>
+      </div>
+      <a class="case-link" href="https://github.com/pritamsing04/Retail-Revenue-Investigation-Desk/blob/main/demo/brief.md">Read the investigation brief and evidence references (GBP) ↗</a>
+    </section>
+  </section>
+
+  <section class="process" aria-label="How the project works">
+    <div><h3>Check the spreadsheet</h3><p>The project reconciles accepted and excluded rows against the two original Excel worksheets.</p></div>
+    <div><h3>Compare weeks</h3><p>SQL calculates net sales as gross sales minus cancellation value and checks whether weeks have enough observed dates.</p></div>
+    <div><h3>Follow the evidence</h3><p>The investigation brief cites the calculations behind each figure. Invoice references lead back to individual spreadsheet rows.</p></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <span>Online Retail II · Daqing Chen (2012) · CC BY 4.0</span>
+    <a href="https://doi.org/10.24432/C5CG6D">Dataset citation ↗</a>
+  </div>
+</footer>
+<script>
+  const cases = document.querySelectorAll('input[name="case"]');
+  const status = document.getElementById('case-status');
+
+  function showCase(selected, announce) {
+    for (const choice of cases) {
+      document.getElementById(choice.value).hidden = choice !== selected;
+    }
+    if (announce) {
+      status.textContent = 'Showing ' + selected.labels[0].textContent.toLowerCase() + '.';
+    }
+  }
+
+  for (const choice of cases) {
+    choice.addEventListener('change', () => showCase(choice, true));
+  }
+  showCase(document.querySelector('input[name="case"]:checked'), false);
+</script>
+</body>
+</html>
